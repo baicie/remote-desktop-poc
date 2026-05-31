@@ -14,8 +14,23 @@
     "check": "pnpm typecheck && cargo check --workspace"
   },
   "devDependencies": {
+    "@baicie/scripts": "^0.1.2",
     "@types/node": "^22.10.0",
-    "typescript": "^5.7.2"
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import-x": "^4.16.2",
+    "eslint-plugin-prettier": "^5.5.6",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "lint-staged": "^17.0.6",
+    "prettier": "^3.4.2",
+    "simple-git-hooks": "^2.13.1",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.60.0"
   },
-  "packageManager": "pnpm@9.15.0"
+  "packageManager": "pnpm@10.33.4",
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged && pnpm check",
+    "commit-msg": "node -e \"import('@baicie/scripts').then(m => m.verifyCommit())\""
+  }
 }

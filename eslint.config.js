@@ -102,6 +102,13 @@ export default defineConfig(
       '@typescript-eslint/no-unused-vars': 'off',
     },
   },
+  // React entry files (use browser globals)
+  {
+    files: ['**/main.tsx', '**/main.jsx'],
+    rules: {
+      'no-restricted-globals': 'off',
+    },
+  },
   // Config files and scripts
   {
     files: [
