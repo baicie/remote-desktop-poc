@@ -1,3 +1,5 @@
+mod benchmark;
+mod capture;
 mod config;
 mod protocol;
 mod server;

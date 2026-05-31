@@ -1,5 +1,8 @@
 use serde::{Deserialize, Serialize};
 
+use crate::benchmark::CaptureBenchmarkReport;
+use crate::capture::{CaptureOnceResult, DisplayInfo};
+
 #[derive(Debug, Deserialize)]
 #[serde(tag = "type")]
 pub enum ClientMessage {
@@ -23,6 +26,31 @@ pub enum ClientMessage {
 
   #[serde(rename = "stop_preview")]
   StopPreview {
+    timestamp: u64,
+  },
+
+  #[serde(rename = "list_displays")]
+  ListDisplays {
+    timestamp: u64,
+  },
+
+  #[serde(rename = "capture_once")]
+  CaptureOnce {
+    #[serde(rename = "displayId")]
+    display_id: Option<u32>,
+    #[serde(rename = "outputDir")]
+    output_dir: Option<String>,
+    timestamp: u64,
+  },
+
+  #[serde(rename = "capture_benchmark")]
+  CaptureBenchmark {
+    #[serde(rename = "displayId")]
+    display_id: Option<u32>,
+    #[serde(rename = "durationMs")]
+    duration_ms: u64,
+    #[serde(rename = "targetFps")]
+    target_fps: u32,
     timestamp: u64,
   },
 }
@@ -53,6 +81,24 @@ pub enum ServerMessage {
     uptime_ms: u128,
     #[serde(rename = "activeConnections")]
     active_connections: usize,
+    timestamp: u64,
+  },
+
+  #[serde(rename = "display_list")]
+  DisplayList {
+    displays: Vec<DisplayInfo>,
+    timestamp: u64,
+  },
+
+  #[serde(rename = "capture_saved")]
+  CaptureSaved {
+    result: CaptureOnceResult,
+    timestamp: u64,
+  },
+
+  #[serde(rename = "capture_benchmark_result")]
+  CaptureBenchmarkResult {
+    report: CaptureBenchmarkReport,
     timestamp: u64,
   },
 

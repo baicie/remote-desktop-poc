@@ -1,9 +1,14 @@
 import { useCallback, useRef, useState } from 'react';
 import type { ClientMessage, ServerMessage } from '@remote-desktop-poc/protocol';
+import { CapturePanel } from './components/CapturePanel';
 import { ConnectionPanel } from './components/ConnectionPanel';
 import { StatsPanel } from './components/StatsPanel';
 
 type ConnectionState = 'idle' | 'connecting' | 'connected' | 'error';
+
+type CaptureResult =
+  | Extract<ServerMessage, { type: 'display_list' | 'capture_saved' | 'capture_benchmark_result' }>
+  | null;
 
 export function App() {
   const wsRef = useRef<WebSocket | null>(null);
@@ -11,6 +16,7 @@ export function App() {
   const [state, setState] = useState<ConnectionState>('idle');
   const [logs, setLogs] = useState<string[]>([]);
   const [lastMessage, setLastMessage] = useState<ServerMessage | null>(null);
+  const [captureResult, setCaptureResult] = useState<CaptureResult>(null);
 
   const appendLog = useCallback((message: string) => {
     const time = new Date().toLocaleTimeString();
@@ -57,6 +63,13 @@ export function App() {
         const message = JSON.parse(event.data) as ServerMessage;
         setLastMessage(message);
         appendLog(`received: ${message.type}`);
+        if (
+          message.type === 'display_list' ||
+          message.type === 'capture_saved' ||
+          message.type === 'capture_benchmark_result'
+        ) {
+          setCaptureResult(message);
+        }
       } catch (error) {
         appendLog(`failed to parse message: ${String(error)}`);
       }
@@ -85,6 +98,29 @@ export function App() {
     });
   }, [send]);
 
+  const listDisplays = useCallback(() => {
+    send({
+      type: 'list_displays',
+      timestamp: Date.now(),
+    });
+  }, [send]);
+
+  const captureOnce = useCallback(() => {
+    send({
+      type: 'capture_once',
+      timestamp: Date.now(),
+    });
+  }, [send]);
+
+  const benchmark = useCallback(() => {
+    send({
+      type: 'capture_benchmark',
+      durationMs: 10_000,
+      targetFps: 30,
+      timestamp: Date.now(),
+    });
+  }, [send]);
+
   return (
     <main className="app">
       <aside className="sidebar">
@@ -96,14 +132,21 @@ export function App() {
           onDisconnect={disconnect}
           onPing={ping}
         />
+        <CapturePanel
+          connected={state === 'connected'}
+          captureResult={captureResult}
+          onListDisplays={listDisplays}
+          onCaptureOnce={captureOnce}
+          onBenchmark={benchmark}
+        />
         <StatsPanel lastMessage={lastMessage} />
       </aside>
       <section className="workspace">
         <div className="card">
           <h1>remote-desktop-poc</h1>
           <p>
-            Phase 0 only verifies project bootstrap, WebSocket connection, protocol handshake, and
-            basic runtime stats.
+            Phase 1 adds screen capture benchmark — list displays, capture screenshots, and run
+            performance benchmarks.
           </p>
         </div>
         <div className="log">{logs.length === 0 ? 'No logs yet.' : logs.join('\n')}</div>

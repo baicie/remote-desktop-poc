@@ -7,3 +7,4 @@ target
 .env.local
 .vscode/_
 !.vscode/extensions.json
+artifacts

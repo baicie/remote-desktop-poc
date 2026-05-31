@@ -69,6 +69,10 @@ input {
   border: 1px solid #333;
   background: transparent;
 }
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .status {
   display: inline-flex;
   align-items: center;
