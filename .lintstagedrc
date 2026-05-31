@@ -1,0 +1,5 @@
+{
+  "*.{ts,tsx,js,jsx,mjs,cjs,json,jsonc,css,scss,less,html,md,mdx,yaml,yml}": [
+    "prettier --write"
+  ]
+}

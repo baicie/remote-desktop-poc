@@ -1,57 +1,67 @@
-# Full Stack Monorepo Template
+# remote-desktop-poc
 
-This is a comprehensive monorepo template supporting multiple platforms.
+A technical proof of concept for a remote desktop pipeline.
 
-## Structure
+## Goal
 
-- **apps/**
-  - `web`: Web Application (Vite + React + TS)
-  - `desktop`: Desktop Application (Electron + React + TS)
-  - `backend`: Backend Application (NestJS + Docker)
-  - `mobile`: Mobile Application (React Native + Expo)
-  - `miniprogram`: Mini Program (Taro + React)
-  - `vscode-ext`: VSCode Extension
-  - `browser-ext`: Browser Extension (Manifest V3)
+Validate the core remote desktop chain:
 
-- **packages/**
-  - `ui`: Shared React UI Components
-  - `utils`: Shared Utility Functions
-  - `tsconfig`: Shared TypeScript Configuration
-
-## Getting Started
-
-1. Install dependencies:
-   ```bash
-   pnpm install
-   ```
-
-2. Run development servers:
-   ```bash
-   pnpm dev
-   ```
-
-## Deployment
-
-### Docker
-
-To deploy the Web App and Backend using Docker:
-
-```bash
-./deploy.sh
+```
+screen capture
+  -> encode
+  -> transport
+  -> render
+  -> input return
+  -> input injection
 ```
 
-Or manually:
+## Phase 0
+
+Phase 0 only validates:
+
+- workspace bootstrap
+- Web Client bootstrap
+- Host Agent bootstrap
+- WebSocket connection
+- protocol handshake
+- runtime stats
+
+It does not implement screen capture yet.
+
+## Development
+
+Install dependencies:
 
 ```bash
-docker-compose up -d --build
+pnpm install
 ```
 
-- Web App: http://localhost:8080
-- Backend: http://localhost:3001
+Run Web Client:
 
-## Features
+```bash
+pnpm dev
+```
 
-- **Monorepo**: Managed by pnpm workspaces.
-- **Shared Code**: UI components and utility functions shared across web, mobile, and extensions.
-- **Docker Ready**: Backend and Web apps are containerized.
-- **Cross-Platform**: Covers Web, Desktop (Electron), Mobile, Mini Program, VSCode, and Browser Extensions.
+Run Host Agent:
+
+```bash
+pnpm host:dev
+```
+
+Open:
+
+http://localhost:5173
+
+Default Host Agent WebSocket URL:
+
+ws://127.0.0.1:7878
+
+## Roadmap
+
+- Phase 0: bootstrap
+- Phase 1: screen capture benchmark
+- Phase 2: WebSocket + JPEG preview
+- Phase 3: input control
+- Phase 4: benchmark panel
+- Phase 5: WebRTC transport
+- Phase 6: H.264 / hardware encoding

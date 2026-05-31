@@ -1,6 +1,9 @@
 node_modules
 dist
-.DS_Store
-.env
-coverage
 target
+.DS_Store
+*.log
+.env
+.env.local
+.vscode/_
+!.vscode/extensions.json
